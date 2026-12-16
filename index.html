@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Numora — Finance, Stats &amp; Study Tools</title>
+  <meta name="description" content="Numora: a fast, client-side quantitative finance, EMI loan amortization, compound interest, and statistics calculator suite for students, beginners, and professionals." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip_to_main">Skip to main content</a>
+
+  <!-- Sticky Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <a href="#loan-emi" class="brand-link" data-tab-target="loan-emi" aria-label="Numora Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="28" height="28" rx="7" fill="currentColor" />
+              <path d="M7.5 19.5V14.5M12 19.5V10.5M16.5 19.5V13M21 19.5V8" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="21" cy="8" r="1.6" fill="#F59E0B" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title" data-i18n="brand_name">Numora</span>
+            <span class="brand-badge" data-i18n="brand_badge">Finance, Stats &amp; Study Tools</span>
+          </span>
+        </a>
+
+        <div class="mobile-header-controls">
+          <button
+            type="button"
+            class="nav-toggle"
+            id="nav-toggle"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+            aria-label="Toggle navigation menu"
+            data-i18n-aria-label="nav_toggle_aria"
+          >
+            <span class="nav-toggle-icon" aria-hidden="true"></span>
+            <span class="nav-toggle-label" data-i18n="nav_menu">Menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="nav-and-lang">
+        <nav class="primary-nav" id="primary-nav" aria-label="Tool Sections">
+          <div class="tab-list" role="tablist" aria-label="Calculator and Study Tools">
+            <button
+              type="button"
+              class="tab-btn is-active"
+              id="tab-loan-emi"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-loan-emi"
+              data-tab="loan-emi"
+              data-i18n="tab_loan_emi"
+            >
+              Loan &amp; EMI
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              id="tab-compound-goal"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-compound-goal"
+              data-tab="compound-goal"
+              tabindex="-1"
+              data-i18n="tab_compound_goal"
+            >
+              Compound &amp; Goal
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              id="tab-stats-calculator"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-stats-calculator"
+              data-tab="stats-calculator"
+              tabindex="-1"
+              data-i18n="tab_stats_calc"
+            >
+              Stats Calculator
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              id="tab-notes-templates"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-notes-templates"
+              data-tab="notes-templates"
+              tabindex="-1"
+              data-i18n="tab_notes_templates"
+            >
+              Notes, Templates &amp; Contact
+            </button>
+          </div>
+        </nav>
+
+        <!-- Multi-Language Switcher (English | සිංහල | தமிழ்) -->
+        <div
+          class="lang-switcher"
+          role="group"
+          aria-label="Language switcher"
+          data-i18n-aria-label="lang_switcher_aria"
+        >
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">English</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-lang="si" aria-pressed="false">සිංහල</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-lang="ta" aria-pressed="false">தமிழ்</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-content">
+    <div class="container">
+
+      <!-- ===================================================================
+           TAB 1: LOAN & EMI CALCULATOR
+           =================================================================== -->
+      <section
+        id="panel-loan-emi"
+        class="tab-panel is-active"
+        role="tabpanel"
+        aria-labelledby="tab-loan-emi"
+      >
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow" data-i18n="emi_eyebrow">Tool A · Quantitative Amortization</p>
+            <h1 data-i18n="emi_title">Loan / EMI &amp; Amortization Calculator</h1>
+            <p class="section-desc" data-i18n="emi_desc">
+              Calculate monthly installments (EMI), total interest payable, and month-by-month principal vs. interest reduction. Built for personal loans, education loans, and quantitative finance study.
+            </p>
+          </div>
+          <div class="intro-meta-pill">
+            <span data-i18n="emi_pill_1">Supports LKR &amp; USD</span>
+            <span aria-hidden="true">·</span>
+            <span data-i18n="emi_pill_2">0% Interest Safe</span>
+          </div>
+        </div>
+
+        <div class="tool-grid">
+          <!-- Input Panel -->
+          <div class="card form-card">
+            <div class="card-header">
+              <h2 data-i18n="emi_form_title">Loan Parameters</h2>
+              <span class="card-hint" data-i18n="emi_form_hint">Instant validation &amp; live updates</span>
+            </div>
+
+            <form id="emi-form" novalidate>
+              <div class="form-group">
+                <label for="emi-currency" data-i18n="currency_display">Currency Display</label>
+                <select id="emi-currency" name="currency">
+                  <option value="LKR" selected data-i18n="curr_lkr">LKR (Sri Lankan Rupee)</option>
+                  <option value="USD" data-i18n="curr_usd">USD ($ US Dollar)</option>
+                  <option value="EUR" data-i18n="curr_eur">EUR (€ Euro)</option>
+                  <option value="GBP" data-i18n="curr_gbp">GBP (£ British Pound)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="emi-principal">
+                  <span data-i18n="emi_principal_label">Principal Loan Amount</span> (<span data-currency-symbol="emi">LKR</span>)
+                </label>
+                <div class="input-with-prefix">
+                  <span class="input-affix" data-currency-symbol="emi">LKR</span>
+                  <input
+                    type="number"
+                    id="emi-principal"
+                    name="principal"
+                    min="1"
+                    step="any"
+                    value="1500000"
+                    required
+                    aria-describedby="emi-principal-error"
+                  />
+                </div>
+                <p class="field-error" id="emi-principal-error" role="alert"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="emi-rate" data-i18n="emi_rate_label">Annual Interest Rate (%)</label>
+                <div class="input-with-suffix">
+                  <input
+                    type="number"
+                    id="emi-rate"
+                    name="rate"
+                    min="0"
+                    max="200"
+                    step="0.01"
+                    value="11.5"
+                    required
+                    aria-describedby="emi-rate-hint emi-rate-error"
+                  />
+                  <span class="input-affix" data-i18n="emi_rate_suffix">% p.a.</span>
+                </div>
+                <p class="field-hint" id="emi-rate-hint" data-i18n="emi_rate_hint">Enter 0 for interest-free loans; decimals like 8.5 or 12.25 are supported.</p>
+                <p class="field-error" id="emi-rate-error" role="alert"></p>
+              </div>
+
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="emi-tenure" data-i18n="emi_tenure_label">Loan Tenure</label>
+                  <div class="segmented-control" role="group" aria-label="Tenure unit">
+                    <button type="button" class="seg-btn is-active" data-tenure-unit="years" aria-pressed="true" data-i18n="unit_years">Years</button>
+                    <button type="button" class="seg-btn" data-tenure-unit="months" aria-pressed="false" data-i18n="unit_months">Months</button>
+                  </div>
+                </div>
+                <div class="input-with-suffix">
+                  <input
+                    type="number"
+                    id="emi-tenure"
+                    name="tenure"
+                    min="1"
+                    step="any"
+                    value="5"
+                    required
+                    aria-describedby="emi-tenure-hint emi-tenure-error"
+                  />
+                  <span class="input-affix" id="emi-tenure-unit-label" data-i18n="unit_years">Years</span>
+                </div>
+                <p class="field-hint" id="emi-tenure-hint">
+                  <span data-i18n="emi_tenure_hint_prefix">Equivalent to</span>
+                  <strong id="emi-months-preview">60</strong>
+                  <span data-i18n="emi_tenure_hint_suffix">monthly payments.</span>
+                </p>
+                <p class="field-error" id="emi-tenure-error" role="alert"></p>
+              </div>
+
+              <div class="form-error-banner" id="emi-form-error" role="alert" hidden></div>
+
+              <div class="button-row">
+                <button type="submit" class="btn btn-primary" id="emi-calculate-btn" data-i18n="emi_calc_btn">Calculate EMI</button>
+                <button type="button" class="btn btn-secondary" id="emi-reset-btn" data-i18n="btn_reset_sample">Reset to Sample</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Results & Chart Panel -->
+          <div class="results-stack">
+            <div class="kpi-grid kpi-grid-3">
+              <div class="kpi-card kpi-highlight">
+                <span class="kpi-label" data-i18n="emi_kpi_monthly">Monthly EMI</span>
+                <strong class="kpi-value" id="emi-result-monthly">—</strong>
+                <span class="kpi-sub" id="emi-result-months-sub">60 monthly installments</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label" data-i18n="emi_kpi_interest">Total Interest Payable</span>
+                <strong class="kpi-value" id="emi-result-interest">—</strong>
+                <span class="kpi-sub" id="emi-result-interest-pct">0.0% of total payable</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label" data-i18n="emi_kpi_total">Total Amount Payable</span>
+                <strong class="kpi-value" id="emi-result-total">—</strong>
+                <span class="kpi-sub" data-i18n="emi_kpi_total_sub">Principal + Total Interest</span>
+              </div>
+            </div>
+
+            <div class="card chart-card">
+              <div class="card-header">
+                <div>
+                  <h2 data-i18n="emi_breakdown_title">Principal vs. Interest Breakdown</h2>
+                  <p class="card-subtitle" data-i18n="emi_breakdown_sub">Share of total repayment over the full loan term</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="emi-copy-btn" data-i18n="btn_copy_summary">
+                  Copy Summary
+                </button>
+              </div>
+
+              <div class="breakdown-layout">
+                <div class="donut-wrap" id="emi-donut-container" aria-label="Principal versus interest chart">
+                  <!-- SVG Donut rendered by js/ui.js -->
+                </div>
+                <div class="breakdown-details">
+                  <div class="legend-list">
+                    <div class="legend-item">
+                      <span class="legend-swatch swatch-primary"></span>
+                      <div class="legend-text">
+                        <span class="legend-title" data-i18n="emi_legend_principal">Principal Loan</span>
+                        <strong class="legend-val" id="emi-legend-principal">—</strong>
+                      </div>
+                      <span class="legend-pct" id="emi-legend-principal-pct">—</span>
+                    </div>
+                    <div class="legend-item">
+                      <span class="legend-swatch swatch-accent"></span>
+                      <div class="legend-text">
+                        <span class="legend-title" data-i18n="emi_legend_interest">Total Interest</span>
+                        <strong class="legend-val" id="emi-legend-interest">—</strong>
+                      </div>
+                      <span class="legend-pct" id="emi-legend-interest-pct">—</span>
+                    </div>
+                  </div>
+                  <div class="proportion-bar" aria-hidden="true">
+                    <div class="proportion-fill-primary" id="emi-bar-principal" style="width: 75%;"></div>
+                    <div class="proportion-fill-accent" id="emi-bar-interest" style="width: 25%;"></div>
+                  </div>
+                  <p class="breakdown-note" id="emi-rate-note">
+                    Monthly periodic rate: 0.9583%
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Amortization Schedule -->
+        <div class="card table-card">
+          <div class="card-header table-header-wrap">
+            <div>
+              <h2 data-i18n="emi_schedule_title">Amortization Schedule</h2>
+              <p class="card-subtitle" id="emi-schedule-subtitle">Showing first 12 months of 60 payments</p>
+            </div>
+            <div class="table-controls">
+              <div class="segmented-control" role="group" aria-label="Amortization view range">
+                <button type="button" class="seg-btn is-active" id="emi-view-12" aria-pressed="true" data-i18n="emi_view_12">First 12 Months</button>
+                <button type="button" class="seg-btn" id="emi-view-full" aria-pressed="false" data-i18n="emi_view_full">Full Schedule</button>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="emi-toggle-table" aria-expanded="true" data-i18n="emi_collapse_table">
+                Collapse Table
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive" id="emi-table-wrap">
+            <table class="data-table" aria-label="Loan amortization schedule">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="th_month">Month</th>
+                  <th scope="col" data-i18n="th_payment">Payment</th>
+                  <th scope="col" data-i18n="th_principal_comp">Principal Component</th>
+                  <th scope="col" data-i18n="th_interest_comp">Interest Component</th>
+                  <th scope="col" data-i18n="th_remaining_bal">Remaining Balance</th>
+                </tr>
+              </thead>
+              <tbody id="emi-schedule-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 2: COMPOUND INTEREST & SAVINGS GOAL CALCULATOR
+           =================================================================== -->
+      <section
+        id="panel-compound-goal"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-compound-goal"
+        hidden
+      >
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow" data-i18n="cmp_eyebrow">Tool B · Time Value of Money</p>
+            <h1 data-i18n="cmp_title">Compound Interest &amp; Savings Goal Calculator</h1>
+            <p class="section-desc" data-i18n="cmp_desc">
+              Project future wealth with starting capital, regular monthly or annual contributions, and configurable compounding frequencies over whole or fractional years.
+            </p>
+          </div>
+          <div class="intro-meta-pill">
+            <span data-i18n="cmp_pill_1">Supports Fractional Years</span>
+            <span aria-hidden="true">·</span>
+            <span data-i18n="cmp_pill_2">Interactive Growth Chart</span>
+          </div>
+        </div>
+
+        <div class="tool-grid">
+          <div class="card form-card">
+            <div class="card-header">
+              <h2 data-i18n="cmp_form_title">Savings &amp; Growth Inputs</h2>
+              <span class="card-hint" data-i18n="cmp_form_hint">Effective compounding simulation</span>
+            </div>
+
+            <form id="compound-form" novalidate>
+              <div class="form-group">
+                <label for="cmp-currency" data-i18n="currency_display">Currency Display</label>
+                <select id="cmp-currency" name="currency">
+                  <option value="LKR" selected data-i18n="curr_lkr">LKR (Sri Lankan Rupee)</option>
+                  <option value="USD" data-i18n="curr_usd">USD ($ US Dollar)</option>
+                  <option value="EUR" data-i18n="curr_eur">EUR (€ Euro)</option>
+                  <option value="GBP" data-i18n="curr_gbp">GBP (£ British Pound)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="cmp-principal">
+                  <span data-i18n="cmp_principal_label">Initial Principal / Starting Amount</span> (<span data-currency-symbol="cmp">LKR</span>)
+                </label>
+                <div class="input-with-prefix">
+                  <span class="input-affix" data-currency-symbol="cmp">LKR</span>
+                  <input
+                    type="number"
+                    id="cmp-principal"
+                    name="principal"
+                    min="0"
+                    step="any"
+                    value="100000"
+                    required
+                    aria-describedby="cmp-principal-error"
+                  />
+                </div>
+                <p class="field-error" id="cmp-principal-error" role="alert"></p>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="cmp-contribution">
+                    <span data-i18n="cmp_contrib_label">Recurring Contribution</span> (<span data-currency-symbol="cmp">LKR</span>)
+                  </label>
+                  <input
+                    type="number"
+                    id="cmp-contribution"
+                    name="contribution"
+                    min="0"
+                    step="any"
+                    value="15000"
+                    required
+                    aria-describedby="cmp-contribution-error"
+                  />
+                  <p class="field-error" id="cmp-contribution-error" role="alert"></p>
+                </div>
+                <div class="form-group">
+                  <label for="cmp-contrib-freq" data-i18n="cmp_contrib_freq_label">Contribution Frequency</label>
+                  <select id="cmp-contrib-freq" name="contribFreq">
+                    <option value="monthly" selected data-i18n="freq_monthly">Monthly</option>
+                    <option value="yearly" data-i18n="freq_yearly">Yearly</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="cmp-rate" data-i18n="cmp_rate_label">Expected Annual Return (%)</label>
+                  <div class="input-with-suffix">
+                    <input
+                      type="number"
+                      id="cmp-rate"
+                      name="rate"
+                      min="0"
+                      max="200"
+                      step="0.01"
+                      value="9.5"
+                      required
+                      aria-describedby="cmp-rate-error"
+                    />
+                    <span class="input-affix">%</span>
+                  </div>
+                  <p class="field-error" id="cmp-rate-error" role="alert"></p>
+                </div>
+                <div class="form-group">
+                  <label for="cmp-years" data-i18n="cmp_years_label">Time Period (Years)</label>
+                  <input
+                    type="number"
+                    id="cmp-years"
+                    name="years"
+                    min="0.1"
+                    max="100"
+                    step="0.1"
+                    value="10"
+                    required
+                    aria-describedby="cmp-years-error"
+                  />
+                  <p class="field-error" id="cmp-years-error" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="cmp-compounding" data-i18n="cmp_compounding_label">Compounding Frequency</label>
+                <select id="cmp-compounding" name="compounding">
+                  <option value="12" selected data-i18n="comp_monthly">Monthly (12× / year)</option>
+                  <option value="4" data-i18n="comp_quarterly">Quarterly (4× / year)</option>
+                  <option value="1" data-i18n="comp_annually">Annually (1× / year)</option>
+                </select>
+                <p class="field-hint" data-i18n="cmp_compounding_hint">Contributions are modeled as end-of-period deposits using the equivalent periodic rate.</p>
+              </div>
+
+              <div class="form-error-banner" id="cmp-form-error" role="alert" hidden></div>
+
+              <div class="button-row">
+                <button type="submit" class="btn btn-primary" id="cmp-calculate-btn" data-i18n="cmp_calc_btn">Calculate Growth</button>
+                <button type="button" class="btn btn-secondary" id="cmp-reset-btn" data-i18n="btn_reset_sample">Reset to Sample</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="results-stack">
+            <div class="kpi-grid kpi-grid-3">
+              <div class="kpi-card kpi-highlight">
+                <span class="kpi-label" data-i18n="cmp_kpi_fv">Final Future Value</span>
+                <strong class="kpi-value" id="cmp-result-fv">—</strong>
+                <span class="kpi-sub" id="cmp-result-years-sub">After 10 years</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label" data-i18n="cmp_kpi_contrib">Total Contributions Made</span>
+                <strong class="kpi-value" id="cmp-result-contrib">—</strong>
+                <span class="kpi-sub" id="cmp-result-contrib-sub">Principal + deposits</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label" data-i18n="cmp_kpi_interest">Total Interest Earned</span>
+                <strong class="kpi-value" id="cmp-result-interest">—</strong>
+                <span class="kpi-sub" id="cmp-result-growth-sub">Compound growth share</span>
+              </div>
+            </div>
+
+            <div class="card chart-card">
+              <div class="card-header">
+                <div>
+                  <h2 data-i18n="cmp_chart_title">Growth Projection Over Time</h2>
+                  <p class="card-subtitle" data-i18n="cmp_chart_sub">Total Contributions vs. Total Portfolio Value</p>
+                </div>
+                <div class="chart-legend-inline">
+                  <span class="inline-leg"><span class="legend-swatch swatch-primary"></span> <span data-i18n="cmp_legend_contrib">Contributions</span></span>
+                  <span class="inline-leg"><span class="legend-swatch swatch-accent"></span> <span data-i18n="cmp_legend_interest">Interest Earned</span></span>
+                </div>
+              </div>
+              <div class="svg-chart-wrap" id="cmp-chart-container" aria-label="Compound growth stacked bar chart">
+                <!-- SVG chart rendered by js/ui.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <div class="card-header">
+            <div>
+              <h2 data-i18n="cmp_table_title">Year-by-Year Growth Summary</h2>
+              <p class="card-subtitle" id="cmp-table-subtitle" data-i18n="cmp_table_sub">Annual progression of contributions and compounded interest</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="cmp-copy-btn" data-i18n="btn_copy_summary">Copy Summary</button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table" aria-label="Year-by-year compound growth schedule">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="th_period">Period</th>
+                  <th scope="col" data-i18n="th_start_bal">Starting Balance</th>
+                  <th scope="col" data-i18n="th_contrib_added">Contributions Added</th>
+                  <th scope="col" data-i18n="th_interest_earned">Interest Earned</th>
+                  <th scope="col" data-i18n="th_end_bal">Ending Balance</th>
+                </tr>
+              </thead>
+              <tbody id="cmp-schedule-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 3: STATISTICS QUICK CALCULATOR
+           =================================================================== -->
+      <section
+        id="panel-stats-calculator"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-stats-calculator"
+        hidden
+      >
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow" data-i18n="stats_eyebrow">Tool C · Statistical Analysis</p>
+            <h1 data-i18n="stats_title">Statistics Quick Calculator</h1>
+            <p class="section-desc" data-i18n="stats_desc">
+              Compute descriptive statistics from raw datasets (with sample &amp; population dispersion) or estimate required survey sample sizes for mean estimation.
+            </p>
+          </div>
+          <div class="intro-meta-pill">
+            <span data-i18n="stats_pill_1">Sample (n−1) &amp; Pop (n)</span>
+            <span aria-hidden="true">·</span>
+            <span data-i18n="stats_pill_2">Mean Sample Size</span>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <!-- Mode 1: Descriptive Statistics -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 data-i18n="stats_m1_title">Mode 1: Descriptive Statistics</h2>
+                <p class="card-subtitle" data-i18n="stats_m1_sub">Raw dataset summary from comma, space, or line-separated numbers</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="stats-copy-btn" data-i18n="btn_copy_results">Copy Results</button>
+            </div>
+
+            <form id="stats-desc-form" novalidate>
+              <div class="form-group">
+                <label for="stats-raw-input" data-i18n="stats_input_label">Dataset Values</label>
+                <textarea
+                  id="stats-raw-input"
+                  rows="4"
+                  placeholder="Example: 12, 15, 18, 20, 22, 25"
+                  data-i18n-placeholder="stats_input_placeholder"
+                  aria-describedby="stats-raw-hint stats-raw-error"
+                >12, 15, 18, 20, 22, 25, 28, 30</textarea>
+                <p class="field-hint" id="stats-raw-hint" data-i18n="stats_input_hint">Separate numbers with commas, spaces, or new lines. At least 2 numbers are required for sample variance.</p>
+                <p class="field-error" id="stats-raw-error" role="alert"></p>
+              </div>
+
+              <div class="button-row">
+                <button type="submit" class="btn btn-primary" id="stats-calc-btn" data-i18n="stats_calc_btn">Compute Statistics</button>
+                <button type="button" class="btn btn-secondary" id="stats-sample-btn" data-i18n="stats_sample_btn">Load Sample Dataset</button>
+                <button type="button" class="btn btn-ghost" id="stats-clear-btn" data-i18n="btn_clear">Clear</button>
+              </div>
+            </form>
+
+            <div class="stats-output-grid" id="stats-results-grid" aria-live="polite">
+              <div class="stat-tile">
+                <span class="stat-label" data-i18n="stat_n">Sample Size (n)</span>
+                <strong class="stat-value" id="stat-n">—</strong>
+              </div>
+              <div class="stat-tile stat-tile-accent">
+                <span class="stat-label" data-i18n="stat_mean">Arithmetic Mean (x̄)</span>
+                <strong class="stat-value" id="stat-mean">—</strong>
+              </div>
+              <div class="stat-tile stat-tile-accent">
+                <span class="stat-label" data-i18n="stat_median">Median</span>
+                <strong class="stat-value" id="stat-median">—</strong>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-label" data-i18n="stat_min">Minimum</span>
+                <strong class="stat-value" id="stat-min">—</strong>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-label" data-i18n="stat_max">Maximum</span>
+                <strong class="stat-value" id="stat-max">—</strong>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-label" data-i18n="stat_range">Range (Max − Min)</span>
+                <strong class="stat-value" id="stat-range">—</strong>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-label" data-i18n="stat_sample_var">Sample Variance (s², n−1)</span>
+                <strong class="stat-value" id="stat-sample-var">—</strong>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-label" data-i18n="stat_pop_var">Population Variance (σ², n)</span>
+                <strong class="stat-value" id="stat-pop-var">—</strong>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-label" data-i18n="stat_sample_sd">Sample Std Dev (s)</span>
+                <strong class="stat-value" id="stat-sample-sd">—</strong>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-label" data-i18n="stat_pop_sd">Population Std Dev (σ)</span>
+                <strong class="stat-value" id="stat-pop-sd">—</strong>
+              </div>
+            </div>
+
+            <div class="sorted-preview" id="stats-sorted-preview">
+              <span class="sorted-label" data-i18n="stat_sorted_label">Sorted dataset:</span>
+              <code id="stat-sorted-list">—</code>
+            </div>
+          </div>
+
+          <!-- Mode 2: Sample Size Estimator -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 data-i18n="stats_m2_title">Mode 2: Sample Size Estimator</h2>
+                <p class="card-subtitle" data-i18n="stats_m2_sub">Mean estimation with normal z-critical value</p>
+              </div>
+            </div>
+
+            <form id="stats-sample-size-form" novalidate>
+              <div class="form-group">
+                <label for="ss-confidence" data-i18n="ss_conf_label">Confidence Level (1 − α)</label>
+                <select id="ss-confidence" name="confidence">
+                  <option value="1.645" data-label="90%" data-i18n="ss_conf_90">90% Confidence (z = 1.645)</option>
+                  <option value="1.96" data-label="95%" selected data-i18n="ss_conf_95">95% Confidence (z = 1.960)</option>
+                  <option value="2.576" data-label="99%" data-i18n="ss_conf_99">99% Confidence (z = 2.576)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="ss-sigma" data-i18n="ss_sigma_label">Estimated Population Std. Dev. (σ)</label>
+                <input
+                  type="number"
+                  id="ss-sigma"
+                  name="sigma"
+                  min="0.000001"
+                  step="any"
+                  value="15"
+                  required
+                  aria-describedby="ss-sigma-error"
+                />
+                <p class="field-error" id="ss-sigma-error" role="alert"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="ss-margin" data-i18n="ss_margin_label">Desired Margin of Error (E)</label>
+                <input
+                  type="number"
+                  id="ss-margin"
+                  name="margin"
+                  min="0.000001"
+                  step="any"
+                  value="3"
+                  required
+                  aria-describedby="ss-margin-error"
+                />
+                <p class="field-error" id="ss-margin-error" role="alert"></p>
+              </div>
+
+              <div class="button-row">
+                <button type="submit" class="btn btn-primary" id="ss-calc-btn" data-i18n="ss_calc_btn">Estimate Sample Size</button>
+                <button type="button" class="btn btn-secondary" id="ss-reset-btn" data-i18n="btn_reset">Reset</button>
+              </div>
+            </form>
+
+            <div class="ss-result-box" aria-live="polite">
+              <div class="ss-main-metric">
+                <span class="kpi-label" data-i18n="ss_required_label">Required Minimum Sample Size (⌈n⌉)</span>
+                <strong class="ss-big-number" id="ss-required">—</strong>
+              </div>
+              <div class="ss-meta-row">
+                <div>
+                  <span class="stat-label" data-i18n="ss_exact_label">Exact Unrounded Value</span>
+                  <strong id="ss-exact">—</strong>
+                </div>
+                <div>
+                  <span class="stat-label" data-i18n="ss_formula_label">Formula Used</span>
+                  <code>n = ((z · σ) / E)²</code>
+                </div>
+              </div>
+              <p class="ss-explanation" id="ss-explanation">
+                Always round up to the next whole integer so your final sample keeps the margin of error within your target bound E.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 4: FORMULA NOTES, TEMPLATES & FREELANCE / CONTACT
+           =================================================================== -->
+      <section
+        id="panel-notes-templates"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-notes-templates"
+        hidden
+      >
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow" data-i18n="notes_eyebrow">Tool D · Study Reference, Templates &amp; Services</p>
+            <h1 data-i18n="notes_title">Formula Notes, Digital Templates &amp; Contact</h1>
+            <p class="section-desc" data-i18n="notes_desc">
+              Core mathematical formulas for quick quantitative exam revision, ready-to-use spreadsheet templates, and custom analytical or spreadsheet inquiry options.
+            </p>
+          </div>
+        </div>
+
+        <!-- 1. Formula & Concept Reference Cards -->
+        <div class="subsection" id="formulas-section">
+          <div class="subsection-header">
+            <h2 data-i18n="formulas_heading">Formula &amp; Concept Reference Cards</h2>
+            <p data-i18n="formulas_sub">Clear mathematical logic implemented in the calculators above.</p>
+          </div>
+
+          <div class="cards-grid-2">
+            <article class="card formula-card">
+              <div class="formula-tag" data-i18n="f1_tag">Financial Mathematics · Tool A</div>
+              <h3 data-i18n="f1_title">EMI Amortization Formula</h3>
+              <div class="math-block" aria-label="EMI formula">
+                <code>EMI = P · [ r(1 + r)ⁿ ] / [ (1 + r)ⁿ − 1 ]</code>
+              </div>
+              <p data-i18n="f1_p1">
+                Here P is principal, r = R / (12 × 100) is the monthly periodic interest rate, and n is total months. When R = 0%, the denominator vanishes, so the calculator safely falls back to EMI = P / n.
+              </p>
+              <p class="formula-note-sub" data-i18n="f1_p2">
+                Each month, Interestₖ = Balanceₖ₋₁ · r and Principalₖ = EMI − Interestₖ, causing interest share to shrink while principal payoff accelerates.
+              </p>
+            </article>
+
+            <article class="card formula-card">
+              <div class="formula-tag" data-i18n="f2_tag">Time Value of Money · Tool B</div>
+              <h3 data-i18n="f2_title">Compound Growth &amp; Periodic Deposits</h3>
+              <div class="math-block" aria-label="Compound interest formula">
+                <code>FV = P(1 + R/m)<sup>m·t</sup> + Σ C · (1 + r<sub>eff</sub>)<sup>k</sup></code>
+              </div>
+              <p data-i18n="f2_p1">
+                With nominal annual rate R compounded m times per year over t years, the effective monthly growth factor is rₘ = (1 + R/m)^(m/12) − 1.
+              </p>
+              <p class="formula-note-sub" data-i18n="f2_p2">
+                Using an effective monthly rate ensures fractional years (such as 2.5 years) and mixed contribution vs. compounding frequencies stay mathematically consistent.
+              </p>
+            </article>
+
+            <article class="card formula-card">
+              <div class="formula-tag" data-i18n="f3_tag">Descriptive Statistics · Tool C</div>
+              <h3 data-i18n="f3_title">Sample vs. Population Variance</h3>
+              <div class="math-block" aria-label="Variance formulas">
+                <code>s² = Σ(x<sub>i</sub> − x̄)² / (n − 1) &nbsp;|&nbsp; σ² = Σ(x<sub>i</sub> − μ)² / n</code>
+              </div>
+              <p data-i18n="f3_p1">
+                Sample variance (s²) divides by n − 1 (Bessel’s correction) so that s² is an unbiased estimator of the true population variance σ² when working from sample data.
+              </p>
+              <p class="formula-note-sub" data-i18n="f3_p2">
+                Standard deviation (s = √s² or σ = √σ²) returns dispersion back to the original units of measurement.
+              </p>
+            </article>
+
+            <article class="card formula-card">
+              <div class="formula-tag" data-i18n="f4_tag">Statistical Inference · Tool C</div>
+              <h3 data-i18n="f4_title">Sample Size for Mean Estimation</h3>
+              <div class="math-block" aria-label="Sample size formula">
+                <code>n = ⌈ (z<sub>α/2</sub> · σ / E)² ⌉</code>
+              </div>
+              <p data-i18n="f4_p1">
+                Derived from the margin of error E = z_(α/2) · (σ / √n). Common two-tailed critical values: 1.645 (90%), 1.960 (95%), and 2.576 (99%).
+              </p>
+              <p class="formula-note-sub" data-i18n="f4_p2">
+                Always apply the ceiling function ⌈·⌉ because rounding down would make the actual margin of error slightly larger than E.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- 2. Digital Products / Templates Showcase -->
+        <div class="subsection" id="templates-section">
+          <div class="subsection-header">
+            <h2 data-i18n="templates_heading">Digital Templates &amp; Study Workbooks</h2>
+            <p data-i18n="templates_sub">Monetization-ready spreadsheet packs for Excel and Google Sheets (configurable Gumroad / Lemon Squeezy links).</p>
+          </div>
+
+          <div class="cards-grid-3">
+            <article class="card product-card">
+              <div class="product-top">
+                <span class="product-badge" data-i18n="tpl1_badge">Excel &amp; Google Sheets</span>
+                <span class="product-price" data-i18n="tpl1_price">Template · $5 / LKR 1,500</span>
+              </div>
+              <h3 data-i18n="tpl1_title">Personal Loan &amp; Budget Tracker Sheet</h3>
+              <p class="product-desc" data-i18n="tpl1_desc">
+                Track multiple loans side-by-side with automated EMI schedules, extra-payment payoff simulations, and monthly cashflow allocation.
+              </p>
+              <ul class="feature-list">
+                <li data-i18n="tpl1_f1">Dynamic amortization tab (up to 360 months)</li>
+                <li data-i18n="tpl1_f2">Extra lump-sum prepayment savings checker</li>
+                <li data-i18n="tpl1_f3">LKR / USD / EUR currency toggle cell</li>
+              </ul>
+              <div class="product-actions">
+                <button type="button" class="btn btn-primary btn-block template-action-btn" data-template-id="loan-tracker" data-i18n="tpl_btn_preview">
+                  Preview / Request Template
+                </button>
+              </div>
+            </article>
+
+            <article class="card product-card">
+              <div class="product-top">
+                <span class="product-badge" data-i18n="tpl2_badge">Study &amp; Planning</span>
+                <span class="product-price" data-i18n="tpl2_price">Template · $7 / LKR 2,000</span>
+              </div>
+              <h3 data-i18n="tpl2_title">Compound Wealth &amp; Goal Planner</h3>
+              <p class="product-desc" data-i18n="tpl2_desc">
+                Plan education funds, emergency reserves, and long-term savings milestones with inflation-adjusted and nominal scenario tabs.
+              </p>
+              <ul class="feature-list">
+                <li data-i18n="tpl2_f1">Multi-goal target solver &amp; monthly savings split</li>
+                <li data-i18n="tpl2_f2">Annual milestone &amp; real-return dashboard</li>
+                <li data-i18n="tpl2_f3">Sensitivity table across return rates</li>
+              </ul>
+              <div class="product-actions">
+                <button type="button" class="btn btn-primary btn-block template-action-btn" data-template-id="wealth-planner" data-i18n="tpl_btn_preview">
+                  Preview / Request Template
+                </button>
+              </div>
+            </article>
+
+            <article class="card product-card">
+              <div class="product-top">
+                <span class="product-badge" data-i18n="tpl3_badge">Study Coursework Pack</span>
+                <span class="product-price" data-i18n="tpl3_price">Workbook · $6 / LKR 1,800</span>
+              </div>
+              <h3 data-i18n="tpl3_title">Statistics &amp; Data Summary Workbook</h3>
+              <p class="product-desc" data-i18n="tpl3_desc">
+                Clean, formula-driven workbook for descriptive summaries, outlier checks, confidence intervals, and survey sample sizing.
+              </p>
+              <ul class="feature-list">
+                <li data-i18n="tpl3_f1">Paste-and-analyze summary dashboard</li>
+                <li data-i18n="tpl3_f2">Sample size &amp; confidence interval calculators</li>
+                <li data-i18n="tpl3_f3">PDF quick-reference formula cheat sheet</li>
+              </ul>
+              <div class="product-actions">
+                <button type="button" class="btn btn-primary btn-block template-action-btn" data-template-id="stats-workbook" data-i18n="tpl_btn_preview">
+                  Preview / Request Template
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 3. Freelance / Consulting Inquiry Section -->
+        <div class="subsection" id="contact-section">
+          <div class="contact-layout">
+            <div class="card contact-info-card">
+              <p class="eyebrow" data-i18n="contact_eyebrow">Custom Analytical &amp; Spreadsheet Services</p>
+              <h2 data-i18n="contact_title">Need Custom Tools, Data Cleaning, or Automation?</h2>
+              <p data-i18n="contact_desc">
+                Available for educational and operational analytics projects—including Excel/Google Sheets automation, statistical reporting, data cleaning pipelines, and custom web calculators.
+              </p>
+
+              <ul class="service-list">
+                <li>
+                  <strong data-i18n="srv1_title">Spreadsheet Automation</strong>
+                  <span data-i18n="srv1_desc">Custom financial models, amortization sheets, and automated KPI trackers.</span>
+                </li>
+                <li>
+                  <strong data-i18n="srv2_title">Data Cleaning &amp; Statistical Summaries</strong>
+                  <span data-i18n="srv2_desc">Survey processing, descriptive reports, and reproducible summary tables.</span>
+                </li>
+                <li>
+                  <strong data-i18n="srv3_title">Lightweight Web Calculators</strong>
+                  <span data-i18n="srv3_desc">Fast client-side tools tailored for education portals or business websites.</span>
+                </li>
+              </ul>
+
+              <div class="scope-note">
+                <strong data-i18n="scope_note_label">Scope Notice:</strong>
+                <span data-i18n="scope_note_text">Consulting covers quantitative modeling, spreadsheet engineering, and statistical analysis only—not regulated investment, tax, or legal advice.</span>
+              </div>
+
+              <div class="integration-note">
+                <strong data-i18n="integration_note_label">Developer Setup:</strong>
+                <span data-i18n="integration_note_text">Connect this static form to Formspree, Web3Forms, or update social/checkout links inside js/app.js (APP_CONFIG).</span>
+              </div>
+            </div>
+
+            <div class="card contact-form-card">
+              <h3 data-i18n="contact_form_heading">Send a Project Inquiry</h3>
+              <form id="contact-form" novalidate>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="contact-name" data-i18n="contact_name_label">Your Name</label>
+                    <input
+                      type="text"
+                      id="contact-name"
+                      name="name"
+                      placeholder="e.g., Kavindu Perera"
+                      data-i18n-placeholder="contact_name_placeholder"
+                      required
+                      aria-describedby="contact-name-error"
+                    />
+                    <p class="field-error" id="contact-name-error" role="alert"></p>
+                  </div>
+                  <div class="form-group">
+                    <label for="contact-email" data-i18n="contact_email_label">Email Address</label>
+                    <input
+                      type="email"
+                      id="contact-email"
+                      name="email"
+                      placeholder="you@example.com"
+                      data-i18n-placeholder="contact_email_placeholder"
+                      required
+                      aria-describedby="contact-email-error"
+                    />
+                    <p class="field-error" id="contact-email-error" role="alert"></p>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-service" data-i18n="contact_service_label">Service or Template Interest</label>
+                  <select id="contact-service" name="service">
+                    <option value="Spreadsheet Automation" data-i18n="srv_opt_sheet">Custom Spreadsheet Automation</option>
+                    <option value="Data Cleaning & Statistical Analysis" data-i18n="srv_opt_stats">Data Cleaning &amp; Statistical Analysis</option>
+                    <option value="Custom Web Calculator" data-i18n="srv_opt_calc">Custom Web Calculator / Dashboard</option>
+                    <option value="Template Request" data-i18n="srv_opt_tpl">Digital Template Request / Customization</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-message" data-i18n="contact_msg_label">Project Details</label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="4"
+                    placeholder="Briefly describe your dataset, spreadsheet workflow, or desired calculator..."
+                    data-i18n-placeholder="contact_msg_placeholder"
+                    required
+                    aria-describedby="contact-message-error"
+                  ></textarea>
+                  <p class="field-error" id="contact-message-error" role="alert"></p>
+                </div>
+
+                <div class="button-row">
+                  <button type="submit" class="btn btn-primary" id="contact-submit-btn" data-i18n="contact_submit_btn">Send Inquiry</button>
+                  <button type="reset" class="btn btn-ghost" id="contact-reset-btn" data-i18n="contact_clear_btn">Clear Form</button>
+                </div>
+
+                <div class="form-success-banner" id="contact-success" role="status" hidden></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Accessible Template Preview / Checkout Modal -->
+  <div class="modal-backdrop" id="template-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="product-badge" id="modal-badge">Template Preview</span>
+          <h2 id="modal-title">Template Title</h2>
+        </div>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="modal-description"></p>
+        <div class="modal-price-row">
+          <span data-i18n="modal_price_label">Suggested Listing:</span>
+          <strong id="modal-price"></strong>
+        </div>
+        <h3 data-i18n="modal_included_heading">What’s Included</h3>
+        <ul class="feature-list" id="modal-features"></ul>
+        <p class="modal-config-hint" id="modal-config-hint"></p>
+      </div>
+      <div class="modal-footer">
+        <a href="#contact-section" class="btn btn-secondary" id="modal-request-btn" data-i18n="modal_request_btn">Request via Inquiry Form</a>
+        <a href="#" class="btn btn-primary" id="modal-checkout-btn" target="_blank" rel="noopener noreferrer" data-i18n="modal_checkout_btn">Open Store Link</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong data-i18n="brand_name">Numora</strong>
+        <p data-i18n="footer_desc">
+          A fast, client-side quantitative finance and statistics toolkit built for Industrial Statistics, Mathematical Finance students, and everyday analytical clarity.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h3 data-i18n="footer_col_calcs">Calculators</h3>
+        <ul>
+          <li><a href="#loan-emi" data-tab-target="loan-emi" data-i18n="tab_loan_emi">Loan &amp; EMI</a></li>
+          <li><a href="#compound-goal" data-tab-target="compound-goal" data-i18n="tab_compound_goal">Compound &amp; Goal</a></li>
+          <li><a href="#stats-calculator" data-tab-target="stats-calculator" data-i18n="tab_stats_calc">Stats Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h3 data-i18n="footer_col_resources">Resources &amp; Services</h3>
+        <ul>
+          <li><a href="#notes-templates" data-tab-target="notes-templates" data-scroll-target="formulas-section" data-i18n="footer_link_formulas">Formula Notes</a></li>
+          <li><a href="#notes-templates" data-tab-target="notes-templates" data-scroll-target="templates-section" data-i18n="footer_link_templates">Templates &amp; Guides</a></li>
+          <li><a href="#notes-templates" data-tab-target="notes-templates" data-scroll-target="contact-section" data-i18n="footer_link_contact">Contact &amp; Services</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p class="disclaimer">
+        <strong data-i18n="footer_disclaimer_title">Educational Disclaimer:</strong>
+        <span data-i18n="footer_disclaimer_text">All calculators, schedules, charts, and formula notes are provided strictly for educational and informational calculation purposes only and do not constitute regulated financial, investment, tax, or legal advice.</span>
+      </p>
+      <p class="copyright">
+        &copy; <span id="current-year">2026</span> <span data-i18n="footer_copyright">Numora. Built with clean HTML5, CSS3 &amp; Vanilla JS.</span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/translations.js" defer></script>
+  <script src="js/finance.js" defer></script>
+  <script src="js/stats.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
